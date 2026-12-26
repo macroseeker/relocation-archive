@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}</style>
+<title>금융기관 지방이전 발언 아카이브</title>
+<meta name="claude:search" content="산업은행·금융감독원·한국은행 지방이전에 대한 더불어민주당 인사의 반대·우려 보도를 모은 기사 아카이브. 검색창, 인물별·주제별 보기, 해시태그 필터가 있다.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@700&display=swap">
+<style>
+/* layout: 검색+필터 상단, 아래는 날짜 원장 형식의 목록 */
+:root{--bg:#eef4fa;--card:#fbfdff;--fg:#1b2735;--mute:#556578;--line:#d3e0ee;--accent:#2b5f9e;--tint:#deebf8;
+--serif:'Noto Serif KR',serif;--sans:'IBM Plex Sans KR',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101722;--card:#17202e;--fg:#e5ebf3;--mute:#9aa9bc;--line:#2b3a4f;--accent:#83b4ec;--tint:#1e3150;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101722;--card:#17202e;--fg:#e5ebf3;--mute:#9aa9bc;--line:#2b3a4f;--accent:#83b4ec;--tint:#1e3150;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.65 var(--sans);word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:760px;margin:0 auto;padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font:700 1.65rem/1.35 var(--serif);margin:0 0 6px}
+h2{font:700 1.1rem var(--serif);margin:28px 0 4px}
+p{margin:0}
+.sub,.meta,.note{color:var(--mute);font-size:.86rem}
+details{margin:14px 0;border-block:1px solid var(--line);padding:10px 0}
+summary{cursor:pointer;font-weight:700}
+details li{margin:4px 0}
+input{width:100%;box-sizing:border-box;padding:12px 14px;font:inherit;background:var(--card);color:var(--fg);border:1.5px solid var(--line);border-radius:6px}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
+.lab{font-size:.78rem;color:var(--mute);min-width:2.6em}
+button{font:inherit;font-size:.84rem;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:3px 11px;cursor:pointer}
+button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+article{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 16px;margin-top:10px}
+article h3{margin:2px 0 6px;font-size:1rem;line-height:1.5}
+article h3 a{color:var(--fg);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+.tags button{background:var(--tint);border-color:transparent;color:var(--accent);padding:1px 8px;border-radius:4px}
+.kind{border:1px solid var(--line);border-radius:4px;padding:0 6px;margin-left:6px;font-size:.76rem}
+#count{margin-top:16px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<main>
+<h1>금융기관 지방이전 발언 아카이브</h1>
+<p class="sub">산업은행·금융감독원·한국은행 이전에 대한 더불어민주당 인사의 반대·우려 보도 모음 · 2022년 3월~2026년 12월 · 2026년 12월 26일 수집</p>
+<details>
+<summary>읽기 전에</summary>
+<ul>
+<li>웹 검색으로 모은 것이라 전체 기사가 아닙니다. 인용 전에 원문을 확인하세요.</li>
+<li>요약은 원문을 다시 쓴 것이며, 사설과 익명 발언은 따로 표시했습니다.</li>
+<li><b>한국은행</b>: 소재지 이전 자체에 공개 반대한 민주당 의원은 이번 검색에서 찾지 못했습니다. 정부·여당은 2026년 12월 세종 이전을 추진 중이며, 입법 방식에 대한 익명의 신중론만 실었습니다.</li>
+<li><b>금융감독원</b>: 이번에 찾은 민주당 쪽 우려는 익명의 의원실 관계자 발언입니다.</li>
+<li>입장은 바뀔 수 있습니다. 인물별 보기의 참고 설명을 함께 보세요.</li>
+</ul>
+</details>
+<input id="q" type="search" placeholder="검색: 인물, 키워드, 언론사 (예: 김현정 집적)" aria-label="기사 검색">
+<div class="row" id="view"><span class="lab">보기</span></div>
+<div class="row" id="org"><span class="lab">기관</span></div>
+<div class="row" id="topic"><span class="lab">주제</span></div>
+<div class="row" id="person"><span class="lab">인물</span></div>
+<div id="count" class="meta"></div>
+<div id="list"></div>
+</main>
+<script>
+const T={L:'법절차',U:'노조동의',E:'효과·타당성',F:'금융경쟁력',W:'인력·업무효율',C:'사회적합의',A:'대안제시'};
+// [날짜, 언론사, 제목, 링크, 요약, 인물, 기관, 주제코드, 유형]
+const D=[
+['2022-03-30','한국경제',"尹 '산은 부산 이전' 추진에 민주당은 반발 속 신중모드?",'https://www.hankyung.com/article/202203300494i','오기형 의원은 국책은행 이전이 금융산업 경쟁력과 서울 금융허브 계획에 차질을 줄 수 있다고 지적했고, 김병욱 의원도 반대 의견을 냈다. 김성환 정책위의장은 균형발전 취지에는 동의하되 꼭 옮기는 것이 답은 아니라고 했다. 김민석 의원도 반대론자로 소개됐다.',['김민석','오기형','김병욱','김성환'],['산업은행'],'FE','발언'],
+['2022-07-13','뉴스핌','[인터뷰] ②김민석 "산업은행 이전 백지화해야…지방 금융 더 발전 못해"','https://www.newspim.com/news/view/20220713001220','김민석 의원은 산은 이전을 백지화해야 한다고 했다. 여의도 금융중심지 구상이 어려워지고 지방은행 발전에도 도움이 안 될 수 있다며, 지방금융발전기금 같은 대안을 제시했다.',['김민석'],['산업은행'],'FEA','발언'],
+['2022-11-30','부산일보',"민주당, 산업은행 부산 이전도 ‘내로남불’",'https://mobile.busan.com/view/busan/view.php?code=2022113015480098489','서영교 최고위원과 김민석·이수진 의원이 산은 노조의 반대 집회에 참석했고, 국회 정무위 소위에서 민주당 의원들이 법안 처리를 막았다고 보도했다. 이전에 비판적인 시각의 기사다.',['서영교','김민석','이수진'],['산업은행'],'UEF','행동'],
+['2023-04-11','참여와혁신','“산업은행 부산 이전하려면 정상적 절차 밟자” 국회 움직일까','https://www.laborplus.co.kr/news/articleView.html?idxno=31346','김종민 의원 등 14인이 법 개정 전 이전 추진 중단, 타당성 검토, 노사 숙의를 권고하는 결의안을 발의했다. 김주영·윤영덕 의원 등은 기자회견에서 위법한 일방 추진이라고 비판했다.',['김종민','김주영','윤영덕','오기형','민병덕','박용진','김한규','이수진','김영호','임오경','강병원','김성주','박성준','소병철','이용우','황운하'],['산업은행'],'LUEC','행동'],
+['2023-06-07','서울파이낸스',"산은 직원 1000여명 거리로···'부산이전 반대' 행진 개최",'https://www.seoulfn.com/news/articleView.html?idxno=487484','고민정 최고위원이 집회에 참석해 산은법 개정 논의와 함께 지역사회·노사 협의가 반드시 필요하다고 말했다.',['고민정'],['산업은행'],'LUC','발언'],
+['2023-07-28','동북일보','오기형 의원 “산업은행 이전 주문제작형 보고서는 토론가치 없음”','https://dongbukilbo.com/etnews/?cid=21020100&fn=v&no=31200','오기형 의원은 부산 이전을 전제로 한 용역보고서를 비판하며 제대로 된 타당성 검토를 요구했다. 법 개정 전 일방 추진은 위법하다는 입장도 밝혔다.',['오기형'],['산업은행'],'LE','발언'],
+['2023-11-23','부산일보','[사설] 민주당 반대로 무산 위기 처한 산업은행 부산 이전','https://www.busan.com/view/busan/view.php?code=2023112217550569544','김종민 법안심사소위원장이 노조 설득 등을 이유로 산은법 개정안 의결을 보류했다고 비판한 사설이다.',['김종민'],['산업은행'],'LU','사설'],
+['2024-06-05','네이트뉴스','다시 발의된 산업은행법 개정안…처리는 안갯속','https://news.nate.com/view/20240605n13091','22대 국회 전망 기사. 산은 이전에 반대해 온 김민석 의원, 이전 계획 철회를 주장한 채현일 의원, 금융노조위원장 시절 반대 집회에 나섰던 박홍배 의원의 당선을 짚었다.',['김민석','채현일','박홍배'],['산업은행'],'U','배경'],
+['2024-10','일요신문',"부산 금정구청장 재보선 핫이슈 ‘산업은행 이전’ 산 넘어 산",'https://www.ilyo.co.kr/?ac=article_view&entry_id=479941','오기형 의원은 대선 공약이라는 이유만으로 밀어붙여서는 안 되고 사회적 설득과 토론이 필요하다고 했다. 정무위의 익명 의원도 법안 심사보다 사회적 합의가 먼저라고 했다.',['오기형','익명'],['산업은행'],'CE','발언'],
+['2024-10-18','에너지경제',"여야가 보궐선거 때 약속한 ‘산업은행 부산 이전’ 어떤 결과 낳을까",'https://m.ekn.kr/view.php?key=20241018026407213','김민석 최고위원은 여당이 서울시장과 산은 노조도 설득하지 못하면서 민주당을 탓한다고 반박했다.',['김민석'],['산업은행'],'UC','발언'],
+['2025-05-20','대한금융신문',"국힘·민주 대선 표심 경쟁에 미끼 된 ‘산은 이전’",'https://www.kbanker.co.kr/news/articleView.html?idxno=219879','이재명 대선 후보는 산은 부산 이전이 불가능하다고 선을 긋고, 해양수산부와 HMM의 부산 이전을 대신 약속했다.',['이재명'],['산업은행'],'LA','발언'],
+['2025-06-22','국제신문','"산은 이전 반대한 적 없다?" 김민석 과거 발언 찾아보니','https://www.kookje.co.kr/news2011/asp/newsbody.asp?code=0100&key=20250622.99099007074','총리 후보자였던 김민석 의원이 반대한 적이 없다고 말하자, 2022~2024년의 반대 발언(철회 요구, 국책은행 집적 필요성, 지역 세수 영향)을 정리해 검증했다.',['김민석'],['산업은행'],'F','배경'],
+['2026-08-11','뉴스웍스','여의도 모인 국책은행원 2200명 "졸속 지방이전 결사반대…총파업 불사"','https://www.newsworks.co.kr/news/articleView.html?idxno=850062','김현정 의원이 국책은행 노조 집회 연대사에서 금융은 집적과 네트워크가 본질이며 국책은행이 서울에 있어야 제 기능을 한다고 말했다.',['김현정'],['산업은행'],'FU','발언'],
+['2026-08-11','서울경제','“정책금융 흔들지 마라”…3대 국책은행 노조 집결','https://www.sedaily.com/article/20078338','김현정 의원은 지방에 필요한 것은 본점 이전보다 지방 기업에 저리 정책자금이 제때 공급되는 것이라고 했다.',['김현정'],['산업은행'],'AE','발언'],
+['2026-08-11','주간한국','“李 약속, 대통령 당선됐다고 변하지 않아”…3대 국책은행 노조 “지역 이전 反 투쟁”','https://weekly.hankooki.com/news/articleView.html?idxno=7178534','김현정 의원이 집회에 참석해 국책은행 지역 이전에 반대 목소리를 냈다고 전했다.',['김현정'],['산업은행'],'UEC','발언'],
+['2026-08-18','CEO스코어데일리','금융위·금감원 결국 세종행…산은·기은 등 산하 국책은행 이전론 재점화','https://m.ceoscoredaily.com/page/view/2026081415365851394','민주당 안에도 반대 의견이 있다며 김현정 의원의 반대 입장을 소개했다. 제목의 금감원 세종행은 당시 관측이며, 12월 발표에서 금감원은 서울에 남았다.',['김현정'],['산업은행'],'AE','배경'],
+['2026-08-21','뉴스핌',"'법 개정' 필요한 금융공공기관 지방 이전, 정무위 내에서도 '표심' 복잡",'https://www.newspim.com/news/view/20260820001204','김현정 의원의 반대와 함께, 민주당 정무위 의원실 관계자가 국책은행과 금감원은 서울이 효율적이며 인재 유출이 우려된다고 한 발언을 실었다.',['김현정','익명'],['산업은행','금융감독원'],'WF','익명 포함'],
+['2026-12-25','한국경제','"세종 이전"에도, 한은법 개정 어찌할꼬','https://www.hankyung.com/article/2026122523571','민주당 재경위원 한 명이 한은법 개정은 소위를 건너뛰고 단독 강행할 문제가 아니라 합의해야 한다고 말했다. 이전 자체에 대한 반대는 아니다.',['익명'],['한국은행'],'LC','익명']
+];
+const NOTE={'김민석':'2025년 6월 "반대한 적 없다"고 말했고, 국제신문이 과거 발언으로 검증했습니다. 2026년 8월부터 당대표입니다.',
+'박홍배':'2026년 8월 보도에서는 부산시당위원장으로서 산은 부산 이전을 지지하는 입장입니다.',
+'민병덕':'2026년 12월에는 한은 노조의 세종 이전 반대를 비판했습니다.',
+'김성주':'2023년 국정감사에서는 옮긴다면 전북 같은 곳이어야 한다고 말했습니다.',
+'익명':'실명이 공개되지 않은 의원·의원실 발언입니다. 같은 사람인지는 알 수 없습니다.'};
+const S={view:'날짜순',org:null,topic:null,person:null,q:''};
+const $=id=>document.getElementById(id);
+const people=[...new Set(D.flatMap(d=>d[5]))].map(p=>[p,D.filter(d=>d[5].includes(p)).length]).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'ko'));
+function btn(label,on,fn){const b=document.createElement('button');b.type='button';b.textContent=label;b.setAttribute('aria-pressed',on);b.onclick=fn;return b}
+function bar(id,key,items){const el=$(id);el.querySelectorAll('button').forEach(b=>b.remove());
+ items.forEach(([v,l])=>el.append(btn(l,S[key]===v,()=>{S[key]=(key!=='view'&&S[key]===v)?null:v;render()})))}
+let allPeople=false;
+function card(d){const a=document.createElement('article');
+ a.innerHTML=`<p class="meta">${d[0].replaceAll('-','.')} · ${d[1]}<span class="kind">${d[8]}</span></p><h3><a target="_blank" rel="noopener"></a></h3><p></p><div class="row tags"></div>`;
+ const l=a.querySelector('a');l.href=d[3];l.textContent=d[2];a.querySelectorAll('p')[1].textContent=d[4];
+ const t=a.querySelector('.tags');
+ const add=(k,v,label)=>t.append(btn(label,false,()=>{S[k]=v;render();scrollTo(0,0)}));
+ d[6].forEach(o=>add('org',o,'#'+o));[...d[7]].forEach(c=>add('topic',c,'#'+T[c]));
+ d[5].slice(0,6).forEach(p=>add('person',p,'#'+p));if(d[5].length>6){const s=document.createElement('span');s.className='meta';s.textContent=`외 ${d[5].length-6}명`;t.append(s)}
+ return a}
+function render(){
+ bar('view','view',['날짜순','인물별','주제별'].map(v=>[v,v]));
+ bar('org','org',['산업은행','금융감독원','한국은행'].map(v=>[v,`${v} ${D.filter(d=>d[6].includes(v)).length}`]));
+ bar('topic','topic',Object.entries(T).map(([k,v])=>[k,'#'+v]));
+ const shown=allPeople?people:people.slice(0,8);
+ if(S.person&&!shown.some(p=>p[0]===S.person))shown.push(people.find(p=>p[0]===S.person));
+ bar('person','person',shown.map(([p,n])=>[p,`${p} ${n}`]));
+ $('person').append(btn(allPeople?'접기':'더 보기',false,()=>{allPeople=!allPeople;render()}));
+ const words=S.q.toLowerCase().split(/\s+/).filter(Boolean);
+ const rows=D.filter(d=>(!S.org||d[6].includes(S.org))&&(!S.topic||d[7].includes(S.topic))&&(!S.person||d[5].includes(S.person))&&
+  words.every(w=>[d[0],d[1],d[2],d[4],d[5].join(' '),d[6].join(' '),[...d[7]].map(c=>'#'+T[c]).join(' '),d[8]].join(' ').toLowerCase().includes(w)))
+  .sort((a,b)=>b[0].localeCompare(a[0]));
+ const c=$('count');c.innerHTML='';const n=document.createElement('span');n.textContent=`${rows.length}건 / 전체 ${D.length}건`;c.append(n);
+ if(S.org||S.topic||S.person||S.q)c.append(btn('필터 초기화',false,()=>{Object.assign(S,{org:null,topic:null,person:null,q:''});$('q').value='';render()}));
+ const list=$('list');list.innerHTML='';
+ if(!rows.length){list.innerHTML='<p class="note" style="margin-top:16px">조건에 맞는 기사가 없습니다. 필터를 초기화해 보세요.</p>';return}
+ if(S.view==='날짜순'){rows.forEach(d=>list.append(card(d)));return}
+ const groups=S.view==='인물별'
+  ?people.filter(([p])=>!S.person||p===S.person).map(([p])=>[p,rows.filter(d=>d[5].includes(p)),NOTE[p]])
+  :Object.entries(T).filter(([k])=>!S.topic||k===S.topic).map(([k,v])=>['#'+v,rows.filter(d=>d[7].includes(k))]);
+ groups.filter(g=>g[1].length).forEach(([name,items,note])=>{
+  const h=document.createElement('h2');h.textContent=`${name} (${items.length})`;list.append(h);
+  if(note){const p=document.createElement('p');p.className='note';p.textContent='참고: '+note;list.append(p)}
+  items.forEach(d=>list.append(card(d)))})}
+$('q').oninput=e=>{S.q=e.target.value;render()};
+render();
+</script>
+</body>
+</html>
